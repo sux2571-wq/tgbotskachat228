@@ -65,6 +65,11 @@ def _download_with_ytdlp(url: str, output_dir: str, fmt: str) -> tuple[Path, dic
         "fragment_retries": 5,
         "socket_timeout": 30,
         "geo_bypass": True,
+        "extractor_args": {
+            "youtube": {
+                "player_client": ["ios", "android", "web"],
+            }
+        },
         "http_headers": {
             "User-Agent": (
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
